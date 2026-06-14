@@ -1,0 +1,643 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.game {
+  width: 400px;
+  height: 100vh;
+  background: linear-gradient(#5fa8ff, #a8d8ff);
+  position: relative;
+  overflow: hidden;
+}
+
+#dynamic-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+  transition: background-image 1s ease-in-out;
+}
+
+.menu {
+  margin-top: 80px;
+  position: relative;
+  height: 100%;
+}
+
+.awan {
+  position: absolute;
+  top: 50px;
+  width: 600px;
+  animation: awanjalan 30s linear infinite;
+}
+@keyframes awanjalan {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-200px);
+  }
+}
+
+.kota {
+  position: absolute;
+  bottom: 112px;
+  left: 0;
+  width: 1000px;
+  z-index: 1;
+  animation: kotajalan 20s linear infinite;
+}
+
+@keyframes kotajalan {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-400px);
+  }
+}
+
+.platform {
+  position: absolute;
+  bottom: 80px;
+  width: 800px;
+  z-index: 2;
+  animation: platformjalan 20s linear infinite;
+}
+
+@keyframes platformjalan {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-200px);
+  }
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 50px;
+  color: yellow;
+  text-shadow:
+    0 0 10px yellow,
+    0 0 20px orange,
+    4px 4px black;
+  animation: floatTitle 3s ease-in-out infinite;
+}
+
+@keyframes floatTitle {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-25px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 3;
+}
+
+.start {
+  background: linear-gradient(rgb(251, 255, 19), red);
+}
+
+button {
+  width: 150px;
+  padding: 12px;
+  font-size: 14px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(orange, red);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #aa3b00;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+#gameplay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  overflow: hidden;
+}
+
+/* wadah sepasang rintangan */
+.obstacle-pair {
+  position: absolute;
+  left: 400px;
+  bottom: 0;
+  width: 100px; /* samakan dengan lebar gambar */
+  height: 100%;
+  object-fit: contain;
+  z-index: 4;
+}
+
+/* gambar rintangan */
+.obstacle {
+  position: absolute;
+  width: 100px;
+  object-fit: contain; /* biar proporsi gambar aman */
+  pointer-events: none;
+}
+
+/* rintangan bawah */
+.obstacle.bottom {
+  bottom: 30px;
+}
+
+/* rintangan atas */
+.obstacle.top {
+  top: 0;
+  transform: rotate(180deg); /* dibalik supaya menghadap bawah */
+}
+
+.obstacle-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.obstacle-img.bottom {
+  bottom: 50px;
+}
+
+.obstacle-img.top {
+  top: 0;
+  transform: rotate(180deg);
+}
+
+#ground {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  height: 60px;
+}
+
+#ceiling {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: infinite;
+  height: -10px;
+  background: transparent; /* bisa juga warna */
+  z-index: 5;
+}
+
+.hitbox {
+  position: absolute;
+  width: 20px;
+  left: 20px; /* supaya tetap di tengah gambar */
+}
+
+.hitbox.bottom {
+  bottom: 30px;
+}
+
+.hitbox.top {
+  top: 0;
+}
+
+.plane-box {
+  position: relative;
+  width: 160px;
+  margin: 20px auto;
+  z-index: 5;
+}
+
+.plane {
+  width: 135px;
+  display: block;
+}
+
+.plane-hitbox {
+  position: absolute;
+  width: 90px;
+  height: 20px;
+  left: 23px;
+  top: 35px;
+}
+
+#score {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  font-weight: bold;
+  color: yellow;
+  text-shadow:
+    0 0 10px yellow,
+    0 0 20px orange,
+    4px 4px black;
+  text-shadow: 2px 2px black;
+  z-index: 10;
+  display: none;
+}
+
+#coin {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  color: yellow;
+  text-shadow: 2px 2px black;
+  z-index: 20;
+}
+
+#shopPanel {
+  position: absolute;
+  bottom: -500px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  background: #3d78c5;
+  border: 4px solid #2a5a9e;
+  border-radius: 10px;
+  text-align: center;
+  padding: 20px;
+  color: white;
+  z-index: 40;
+  transition: bottom 0.5s ease;
+}
+
+.skins {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.skin {
+  background: #2a5a9e;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.skin img {
+  width: 60px;
+}
+
+.skin:hover {
+  transform: scale(1.05);
+}
+
+.skin.active {
+  border: 3px solid lime;
+}
+
+.common {
+  color: white;
+}
+
+.rare {
+  color: #3aa0ff;
+}
+
+.epic {
+  color: #c44dff;
+}
+
+.legend {
+  color: #ffd700;
+  text-shadow: 0 0 10px gold;
+}
+
+#gachaResult {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  color: yellow;
+  text-shadow: 2px 2px black;
+}
+
+.locked {
+  filter: grayscale(100%);
+  opacity: 0.5;
+}
+
+#gameOverPanel {
+  position: absolute;
+  bottom: -300px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  background: #3d78c5;
+  border: 4px solid #2a5a9e;
+  border-radius: 10px;
+  text-align: center;
+  padding: 20px;
+  color: white;
+  font-weight: bold;
+  z-index: 20;
+  transition: bottom 0.5s ease;
+}
+
+#gameOverPanel h2 {
+  color: yellow;
+  text-shadow:
+    0 0 10px yellow,
+    0 0 20px orange,
+    4px 4px black;
+  font-size: 32px;
+  margin: 0 0 10px 0;
+  text-shadow: 2px 2px black;
+}
+
+.gameover-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.gameover-buttons button {
+  background: linear-gradient(orange, #ff5e00);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#highScorePanel {
+  position: fixed;
+  left: 50%;
+  bottom: 1000px; /* mulai dari bawah */
+  transform: translateX(-50%);
+  width: 260px;
+  background: #3d78c5;
+  border: 4px solid #2a5a9e;
+  border-radius: 10px;
+  text-align: center;
+  padding: 20px;
+  color: white;
+  z-index: 40;
+  transition: bottom 0.5s ease;
+}
+
+#highScoreList {
+  max-height: 220px;
+  width: 100%;
+  margin-top: 10px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  text-align: left;
+  padding-right: 8px;
+  box-sizing: border-box;
+}
+
+#highScoreList::-webkit-scrollbar {
+  width: 8px;
+  background-color: #2a5a9e;
+}
+
+#highScoreList::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 0);
+  border-radius: 999px;
+}
+
+#highScorePanel h2 {
+  color: rgb(255, 255, 0);
+  text-shadow:
+    0 0 10px yellow,
+    0 0 20px orange,
+    4px 4px black;
+  font-size: 32px;
+  text-shadow: 2px 2px black;
+}
+
+.highscore-top1 {
+  color: gold;
+  text-shadow:
+    0 0 10px gold,
+    2px 2px black;
+  font-weight: bold;
+}
+
+.highscore-top2 {
+  color: #3aa0ff;
+  text-shadow:
+    0 0 10px #3aa0ff,
+    2px 2px black;
+  font-weight: bold;
+}
+
+.highscore-top3 {
+  color: #cd7f32; /* bronze */
+  text-shadow:
+    0 0 10px #cd7f32,
+    2px 2px black;
+  font-weight: bold;
+}
+
+.highscore-other {
+  color: white;
+  font-weight: bold;
+}
+
+/* Icon gear di kanan atas */
+#settingsIcon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 30;
+  color: yellow;
+  text-shadow: 2px 2px black;
+}
+
+/* Panel settings */
+#settingsPanel {
+  position: absolute;
+  bottom: -400px; /* mulai dari bawah */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  background: #3d78c5;
+  border: 4px solid #2a5a9e;
+  border-radius: 10px;
+  text-align: center;
+  padding: 20px;
+  color: white;
+  font-weight: bold;
+  z-index: 25;
+  transition: bottom 0.5s ease;
+}
+
+#settingsPanel h2 {
+  color: yellow;
+  text-shadow:
+    0 0 10px yellow,
+    0 0 20px orange,
+    4px 4px black;
+  text-shadow: 2px 2px black;
+  margin-bottom: 15px;
+}
+
+#settingsPanel button {
+  margin-top: 10px;
+  background: linear-gradient(orange, #ff5e00);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#exitPanel {
+  position: absolute;
+  bottom: -500px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  background: #3d78c5;
+  border: 4px solid #2a5a9e;
+  border-radius: 10px;
+  text-align: center;
+  padding: 20px;
+  color: white;
+  z-index: 30;
+  transition: bottom 0.5s ease;
+}
+
+#exitPanel h2 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: yellow;
+  text-shadow:
+    0 0 20px orange,
+    2px 4px black;
+}
+
+.exit-sticker {
+  border-radius: 18px;
+  width: 170px;
+  margin: 10px 0;
+}
+
+.exit-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.exit-buttons button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(orange, #ff5e00);
+  color: white;
+}
+
+.exit-buttons button:hover {
+  transform: scale(1.05);
+}
+
+#playerNameDisplay {
+  position: absolute;
+  top: 60px;
+  right: 80px;
+  color: white;
+  border: 2px solid #2a5a9e;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #2a5a9e;
+  font-weight: bold;
+  text-shadow: 2px 2px black;
+  z-index: 20;
+}
+
+#playerDisplay {
+  position: absolute;
+  top: 27px;
+  right: 60px;
+  color: white;
+  border: 2px solid #2a5a9e;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #2a5a9e;
+  font-weight: bold;
+  text-shadow:
+    0 0 8px #2a5a9e,
+    2px 2px black;
+  box-shadow: 0 0 16px 4px #2a5a9e;
+  z-index: 20;
+}
+
+#saveNotification {
+  position: fixed;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2a5a9e;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: 3px solid #5fa8ff;
+  font-weight: bold;
+  font-size: 16px;
+  text-shadow: 2px 2px black;
+  box-shadow: 0 0 15px #5fa8ff;
+  z-index: 999;
+  transition: top 0.5s ease;
+}
+
+.game {
+  width: 400px;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(#5fa8ff, #a8d8ff);
+
+  transition:
+    background 1s ease,
+    background-color 1s ease;
+}

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fly Plane</title>
+    <link rel="icon" href="aset/pesawat-neon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#5fa8ff" />
+  </head>
+  <!-- Notification -->
+  <div id="saveNotification">✅ Name successfully changed!</div>
+  <body>
+    <div class="game">
+      <!-- Background dinamis -->
+      <div id="dynamic-bg"></div>
+      <!-- == MENU UTAMA == -->
+      <div class="menu">
+        <h1 class="title">FLY PLANE</h1>
+        <img src="aset/awan.png" class="awan" id="cloudBg" />
+        <!-- == Pesawat dengan hitbox untuk deteksi tabrakan == -->
+        <div class="plane-box">
+          <img src="aset/pesawat.png" class="plane" />
+          <div class="plane-hitbox"></div>
+        </div>
+        <!-- tombol-tombol utama -->
+        <div class="buttons">
+          <button onclick="startGame()" class="start">▶ START GAME</button>
+          <button onclick="showScore()">🏆 HIGH SCORE</button>
+          <button onclick="openShop()">🛒 SHOP</button>
+          <button onclick="exitGame()">❌ EXIT</button>
+        </div>
+        <!-- elemen dekoratif latar belakang -->
+        <img src="aset/kota.png" class="kota" id="cityBg" />
+        <img src="aset/platform.png" class="platform" id="platformBg" />
+      </div>
+
+      <!-- elemen-elemen game -->
+      <div id="coin">💲 <span id="cointext">0</span></div>
+      <div id="ceiling"></div>
+      <div id="ground"></div>
+      <div id="score">0</div>
+      <div id="gameplay"></div>
+      <div id="obstacles"></div>
+      <!-- game over panel -->
+      <div id="gameOverPanel">
+        <h2>GAME OVER</h2>
+        <p>Score : <span id="finalScore">0</span></p>
+        <p>Coins Earned : 💲 <span id="coinReward">0</span></p>
+        <p>High Score : <span id="finalHighScore">0</span></p>
+        <div class="gameover-buttons">
+          <button onclick="restartGame()">Back Menu</button>
+        </div>
+      </div>
+      <!-- high score panel -->
+      <div id="highScorePanel">
+        <h2>HIGH SCORE</h2>
+        <div id="highScoreList">
+          <!-- Ranking akan muncul di sini -->
+        </div>
+        <div class="gameover-buttons">
+          <button onclick="closeHighScore()">Close</button>
+        </div>
+      </div>
+      <!-- shop panel -->
+      <div id="shopPanel">
+        <h2>SHOP</h2>
+        <div class="gachaBox">
+          <button onclick="gacha()">🎰 Gacha (50�)</button>
+          <p id="gachaResult"></p>
+        </div>
+        == Daftar skin pesawat ==
+        <div class="skins">
+          <div class="skin" onclick="equipSkin('aset/pesawat.png', this)">
+            <img src="aset/pesawat.png" />
+            <p>Common</p>
+          </div>
+          <div
+            class="skin locked"
+            onclick="equipSkin('aset/pesawat-biru.png', this)"
+          >
+            <img src="aset/pesawat-biru.png" />
+            <p>Common</p>
+          </div>
+          <div
+            class="skin locked"
+            onclick="equipSkin('aset/pesawat-kuning.png', this)"
+          >
+            <img src="aset/pesawat-kuning.png" />
+            <p>Common</p>
+          </div>
+          <div
+            class="skin locked"
+            onclick="equipSkin('aset/pesawat-pink.png', this)"
+          >
+            <img src="aset/pesawat-pink.png" />
+            <p>Common</p>
+          </div>
+          <div
+            class="skin locked"
+            onclick="equipSkin('aset/pesawat-merah.png', this)"
+          >
+            <img src="aset/pesawat-merah.png" />
+            <p>Common</p>
+          </div>
+
+          <div
+            class="skin locked"
+            onclick="equipSkin('aset/pesawat-agent.png', this)"
+          >
+            <img src="aset/pesawat-agent.png" />
+            <p>Rare</p>
+          </div>
+          <div
+            class="skin locked"
+            onclick="equipSkin('aset/pesawat-phoenix.png', this)"
+          >
+            <img src="aset/pesawat-phoenix.png" />
+            <p>Rare</p>
+          </div>
+          <div
+            class="skin locked"
+            onclick="equipSkin('aset/pesawat-magma.png', this)"
+          >
+            <img src="aset/pesawat-magma.png" />
+            <p>Rare</p>
+          </div>
+
+          <div
+            class="skin locked"
+            onclick="equipSkin('aset/pesawat-cosmic.png', this)"
+          >
+            <img src="aset/pesawat-cosmic.png" />
+            <p>Epic</p>
+          </div>
+          <div
+            class="skin locked"
+            onclick="equipSkin('aset/pesawat-glitch.png', this)"
+          >
+            <img src="aset/pesawat-glitch.png" />
+            <p>Epic</p>
+          </div>
+
+          <div
+            class="skin locked"
+            onclick="equipSkin('aset/pesawat-neon.png', this)"
+          >
+            <img src="aset/pesawat-neon.png" />
+            <p>Legendary</p>
+          </div>
+        </div>
+
+        <button onclick="closeShop()">Close</button>
+      </div>
+
+      <!-- Icon Settings di kanan atas -->
+      <div id="settingsIcon" onclick="openSettings()" title="Settings">⚙️</div>
+
+      <!-- Panel Settings -->
+      <div id="settingsPanel">
+        <h2>SETTINGS</h2>
+        <div class="settings-content">
+          <p>
+            <label>
+              Music: <input type="checkbox" id="musicToggle" checked
+            /></label>
+          </p>
+          <p>
+            <label
+              >Sound FX: <input type="checkbox" id="fxToggle" checked
+            /></label>
+          </p>
+          <p>
+            <label
+              >Player Name:
+              <input
+                style="
+                  background-color: cornflowerblue;
+                  color: white;
+                  font-weight: bold;
+                  border-radius: 22%;
+                  border-color: rgb(19, 94, 179);
+                "
+                type="text"
+                id="playerName"
+                placeholder="Enter your name"
+              />
+            </label>
+          </p>
+        </div>
+        <button onclick="saveSettings()">Save</button>
+        <button onclick="closeSettings()">Close</button>
+      </div>
+
+      <div id="playerDisplay"></div>
+
+      <div id="exitPanel">
+        <h2>Are you sure you want to exit?😔💔</h2>
+        <img src="aset/kucing.gif" alt="sticker" class="exit-sticker" />
+        <div class="exit-buttons">
+          <button id="confirmExit">EXIT</button>
+          <button id="cancelExit">PLAY</button>
+        </div>
+      </div>
+    </div>
+    <!-- == Memuat file JavaScript utama == -->
+    <!-- Core OOP foundation: interface & abstract class harus dimuat pertama -->
+    <script src="core/Interfaces.js"></script>
+    <script src="core/GameEntity.js"></script>
+
+    <!-- Repositories (DIP — abstraction + implementations) -->
+    <script src="repositories/ILeaderboardRepository.js"></script>
+    <script src="repositories/LocalLeaderboardRepository.js"></script>
+    <script src="repositories/FirestoreLeaderboardRepository.js"></script>
+
+    <!-- Manager & Engine -->
+    <script src="AudioManager.js"></script>
+    <script src="SkinManager.js"></script>
+    <script src="ScoreManager.js"></script>
+    <script src="BackgroundManager.js"></script>
+
+    <!-- Subclass dari GameEntity -->
+    <script src="Obstacle.js"></script>
+    <script src="ObstacleManager.js"></script>
+    <script src="PhysicsEngine.js"></script>
+    <script src="CollisionDetector.js"></script>
+    <script src="Player.js"></script>
+
+    <!-- UI & Loop (BackgroundManager harus sudah dimuat sebelum UIManager) -->
+    <script src="UIManager.js"></script>
+    <script src="InputHandler.js"></script>
+    <script src="GameLoop.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyCHlXkGO7qGLcVDDWlnEKQoJlCWT035hi0",
+        authDomain: "database-pesawat.firebaseapp.com",
+        projectId: "database-pesawat",
+        storageBucket: "database-pesawat.firebasestorage.app",
+        messagingSenderId: "128835457789",
+        appId: "1:128835457789:web:9fcb07b3e38dfc001f6494",
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+    </script>
+    <script src="Game.js"></script>
+    <script src="main.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("service-worker.js")
+          .then(() => console.log("Service Worker Registered"));
+      }
+    </script>
+  </body>
+</html>
